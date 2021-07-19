@@ -77,6 +77,7 @@ namespace Proyecto.Web.Utilities
 
                 //Modulo de Servicios
                 new MenuControladorDto(){Menu = "Servicios", Controlador ="Categorias"},
+                new MenuControladorDto(){Menu = "Servicios", Controlador ="Personal"},
             };
 
             return lista;

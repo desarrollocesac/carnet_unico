@@ -33,6 +33,12 @@
             </a>
             <ul class="@Html.OpenMenuClass("Servicios")">
                 <li>
+                    <a href="@Url.Action("Index","Personal")" class="side-menu @Html.ActiveClass("Personal","Index")">
+                        <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
+                        <div class="side-menu__title"> Personal</div>
+                    </a>
+                </li>
+                <li>
                     <a href="@Url.Action("Index","Categorias")" class="side-menu @Html.ActiveClass("Categorias","Index")">
                         <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
                         <div class="side-menu__title"> Categorias</div>
