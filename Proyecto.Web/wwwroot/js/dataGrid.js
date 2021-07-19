@@ -26,23 +26,11 @@ function fondo(e) {
 }
 
 // Funciones para el boton de inicio
-
-function nuevoRecinto() {
-    $('#gridRecinto').dxDataGrid("instance").addRow();
-}
-
 function nuevoUsuario() {
     $('#gridUsuario').dxDataGrid("instance").addRow();
 }
 
-function nuevoRol() {
-    $('#gridRole').dxDataGrid("instance").addRow();
+function nuevaCategoria() {
+    $('#gridCategoria').dxDataGrid("instance").addRow();
 }
 
-function nuevoPeriodo() {
-    $('#gridPeriodo').dxDataGrid("instance").addRow();
-}
-
-function nuevoParametros() {
-    $('#gridParametros').dxDataGrid("instance").addRow();
-}

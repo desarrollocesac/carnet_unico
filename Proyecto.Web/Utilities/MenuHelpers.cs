@@ -73,7 +73,10 @@ namespace Proyecto.Web.Utilities
 
                 //Modulo de Dashboard
                 new MenuControladorDto(){Menu = "Dashboard", Controlador ="TableroGestion"},
-                new MenuControladorDto(){Menu = "Dashboard", Controlador ="Home"}
+                new MenuControladorDto(){Menu = "Dashboard", Controlador ="Home"},
+
+                //Modulo de Servicios
+                new MenuControladorDto(){Menu = "Servicios", Controlador ="Categorias"},
             };
 
             return lista;

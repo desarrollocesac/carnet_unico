@@ -24,6 +24,23 @@
         </li>
         <li class="side-nav__devider my-6"></li>
         <li>
+            <a href="javascript:;" class="side-menu @Html.MenuActiveClass("Servicios")">
+                <div class="side-menu__icon"> <i data-feather="edit"></i> </div>
+                <div class="side-menu__title">
+                    Servicios
+                    <div class="side-menu__sub-icon"> <i data-feather="chevron-down"></i> </div>
+                </div>
+            </a>
+            <ul class="@Html.OpenMenuClass("Servicios")">
+                <li>
+                    <a href="@Url.Action("Index","Categorias")" class="side-menu @Html.ActiveClass("Categorias","Index")">
+                        <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
+                        <div class="side-menu__title"> Categorias</div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+        <li>
             <a href="javascript:;.html" class="side-menu @Html.MenuActiveClass("Configuracion")">
                 <div class="side-menu__icon"> <i data-feather="edit"></i> </div>
                 <div class="side-menu__title">
