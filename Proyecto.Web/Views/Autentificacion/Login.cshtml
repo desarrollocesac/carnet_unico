@@ -1,0 +1,84 @@
+﻿@using Proyecto.Web.Data.Entities
+@using Proyecto.Web.ViewModels
+@model LoginViewModel
+
+@{
+    Layout = null;
+
+     Institucion institucion = ViewBag.Institucion;
+
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="author" content="Henry Pimentel">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>@institucion.Sigla</title>
+    <link href="~/login/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/login/login.css" rel="stylesheet" />
+</head>
+
+<body class="my-login-page">
+    <section class="h-100">
+        <div class="container h-100">
+            <div class="row justify-content-md-center h-100">
+                <div class="card-wrapper">
+                    <div class="brand">
+                        <img src="/@institucion.Logo" alt="logo">
+                    </div>
+                    <div class="card fat">
+                        <div class="card-body">
+                            <h4 class="card-title text-center">Sistema Gestión @institucion.Sigla</h4>
+                            <form asp-action="Login" method="post">
+                                <div class="form-group">
+                                    <label for="NombreUsuario">Nombre Usuario</label>
+                                    <input type="text" class="form-control" name="NombreUsuario" value="" required autofocus>
+                                    <div class="invalid-feedback">
+                                        Nombre de Usuario es oblogatorio.
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="Contrasenia">
+                                        Contraseña
+                                        <a href="@Url.Action("RecuperarContrasenia")" class="float-right">
+                                            ¿Has olvidado tu contraseña?
+                                        </a>
+                                    </label>
+                                    <input type="password" class="form-control" name="Contrasenia" required>
+                                    <div class="invalid-feedback">
+                                        Contraseña es obligatoria.
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="custom-checkbox">
+                                        @Html.EditorFor(x => x.RememberMe) Recuérdame
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-0">
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        Entrar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="footer">
+                        Copyright &copy; @DateTime.Today.Year &mdash; @institucion.Sigla
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script src="~/login/jquery-3.3.1.slim.min.js"></script>
+    <script src="~/login/popper.min.js"></script>
+    <script src="~/login/bootstrap.min.js"></script>
+    <script src="~/login/login.js"></script>
+</body>
+</html>

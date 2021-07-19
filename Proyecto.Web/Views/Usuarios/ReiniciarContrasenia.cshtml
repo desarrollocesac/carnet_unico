@@ -1,0 +1,31 @@
+﻿@using Proyecto.Web.Data.Entities
+
+@{
+    ViewData["Title"] = "Reinicio de Contraseña";
+
+    Usuario usuario = ViewBag.Usuario;
+}
+
+<h2 class="intro-y text-lg font-medium mt-10">
+    Reinicio de Contraseña
+</h2>
+
+<div class="grid grid-cols-12 mt-5">
+    <div class="intro-y col-span-12">
+        <div class="intro-y box p-5">
+
+            <p>La contraseña de <b>@usuario.Nombres</b> se reinició de manera exitosa. 
+            Para acceder a su cuenta de manera provisionar debe usar el nombre de usuario: 
+            <b>@usuario.UserName</b> y la contraseña: <b>@usuario.UserName</b></p>
+            <p></p>
+            <p>
+                Al primer acceso luego de este cambio se le va a pedir a @usuario.Nombres que cambie
+                su contraseña por una de su elección para mantener sus datos privados.
+            </p>
+            <p></p>
+            <p><a class="btn btn-danger" href="@Url.Action("Index","Usuarios")">Volver Lista Usuarios</a></p>
+
+            </div>
+        </div>
+    </div>
+

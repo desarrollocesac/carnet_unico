@@ -1,0 +1,86 @@
+﻿<nav class="side-nav">
+    <a href="" class="intro-x flex items-center pl-5 pt-4">
+        @*<img alt="Logo del proyecto" class="w-6" src="~/images/logo.svg">*@
+        <span class="hidden xl:block text-white text-lg ml-3">SGA - <span class="font-medium">PRO</span> </span>
+    </a>
+    <div class="side-nav__devider my-6"></div>
+    <ul>
+        <li>
+            <a href="javascript:;.html" class="side-menu @Html.MenuActiveClass("Admision")">
+                <div class="side-menu__icon"> <i data-feather="book"></i> </div>
+                <div class="side-menu__title">
+                    Admisión
+                    <div class="side-menu__sub-icon"> <i data-feather="chevron-down"></i> </div>
+                </div>
+            </a>
+            <ul class="@Html.OpenMenuClass("Admision")">
+                <li>
+                    <a href="@Url.Action("Index","DatosAspirantes")" class="side-menu @Html.ActiveClass("DatosAspirantes","Index")">
+                        <div class="side-menu__icon"> <i data-feather="calendar"></i> </div>
+                        <div class="side-menu__title"> Ficha Aspirante  </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("EvaluacionMedica","EvaluacionesAspirantes")" class="side-menu @Html.ActiveClass("EvaluacionesAspirantes","EvaluacionMedica")">
+                        <div class="side-menu__icon"> <i data-feather="calendar"></i> </div>
+                        <div class="side-menu__title"> Examen Físico Visual </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("EvaluacionCultura","EvaluacionesAspirantes")" class="side-menu @Html.ActiveClass("EvaluacionesAspirantes","EvaluacionCultura")">
+                        <div class="side-menu__icon"> <i data-feather="calendar"></i> </div>
+                        <div class="side-menu__title"> Examen Cultura General  </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("EvaluacionFisica","EvaluacionesAspirantes")" class="side-menu @Html.ActiveClass("EvaluacionesAspirantes","EvaluacionFisica")">
+                        <div class="side-menu__icon"> <i data-feather="calendar"></i> </div>
+                        <div class="side-menu__title"> Prueba Física  </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("EvaluacionPsicotecnico","EvaluacionesAspirantes")" class="side-menu @Html.ActiveClass("EvaluacionesAspirantes","EvaluacionPsicotecnico")">
+                        <div class="side-menu__icon"> <i data-feather="calendar"></i> </div>
+                        <div class="side-menu__title"> Examen Psicotécnico  </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("EvaluacionAnaliticas","EvaluacionesAspirantes")" class="side-menu @Html.ActiveClass("EvaluacionesAspirantes","EvaluacionAnaliticas")">
+                        <div class="side-menu__icon"> <i data-feather="calendar"></i> </div>
+                        <div class="side-menu__title"> Junta Médica  </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index","ExpedientesAspirantes")" class="side-menu @Html.ActiveClass("ExpedientesAspirantes","Index")">
+                        <div class="side-menu__icon"> <i data-feather="calendar"></i> </div>
+                        <div class="side-menu__title"> Documentos Requeridos  </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("JuntaGenerales","EvaluacionesAspirantes")" class="side-menu @Html.ActiveClass("EvaluacionesAspirantes","JuntaGenerales")">
+                        <div class="side-menu__icon"> <i data-feather="calendar"></i> </div>
+                        <div class="side-menu__title"> Junta De Generales  </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("ListadoAprobados","ReportesAdmision")" class="side-menu @Html.ActiveClass("ReportesAdmision","ListadoAprobados")">
+                        <div class="side-menu__icon"> <i data-feather="calendar"></i> </div>
+                        <div class="side-menu__title"> Reporte x Grupo </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index","ParametrosAdmisiones")" class="side-menu @Html.ActiveClass("ParametrosAdmisiones","Index")">
+                        <div class="side-menu__icon"> <i data-feather="calendar"></i> </div>
+                        <div class="side-menu__title"> Parámetros  </div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <a asp-controller="Autentificacion" asp-action="Logout" class="side-menu">
+                <div class="side-menu__icon"> <i data-feather="log-out"></i> </div>
+                <div class="side-menu__title"> Salir </div>
+            </a>
+        </li>
+    </ul>
+</nav>

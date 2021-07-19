@@ -1,0 +1,74 @@
+﻿
+
+@{
+    ViewData["Title"] = "Institucion";
+}
+
+<h2 class="intro-y text-lg font-medium mt-10">
+    Administración de la Institución
+</h2>
+
+<div class="grid grid-cols-12 mt-5">
+    <div class="intro-y col-span-12">
+        <div class="intro-y box p-5">
+
+            @(Html.DevExtreme().DataGrid<Proyecto.Web.Data.Entities.Institucion>()
+                        .ID("gridInstitucion")
+                            .DataSource(d => d.Mvc()
+                            .Controller("Instituciones")
+                            .LoadAction("VerTodo")
+                            .Key("Id")
+    )
+    .Columns(columns => {
+
+    columns.AddFor(m => m.Id).Visible(false);
+
+    columns.Add()
+        .Caption("Logo")
+        .Alignment(HorizontalAlignment.Center)
+        .Width(80)
+        .CellTemplate(@<text>
+
+            <img width="50" height="50" src="/<%- data.Logo  %>" alt="Logo" />
+
+            </text>);
+
+    columns.AddFor(m => m.Nombre)
+        .Alignment(HorizontalAlignment.Center)
+        .Width("30%");
+
+    columns.AddFor(m => m.Sigla)
+        .Alignment(HorizontalAlignment.Center)
+        .Width("10%");
+
+    columns.AddFor(m => m.Rnc)
+        .Alignment(HorizontalAlignment.Center)
+        .Width("15%");
+
+    columns.AddFor(m => m.Correo)
+        .Alignment(HorizontalAlignment.Center);
+
+    columns.AddFor(m => m.Web)
+        .Alignment(HorizontalAlignment.Center);
+
+    columns.AddFor(m => m.Estado)
+        .Visible(false);
+
+    columns.Add().CellTemplate(@<text>
+            <a class="btn btn-sm btn-primary" href="@Url.Action("Editar")/<%= data.Id%>"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit block mx-auto"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></a>
+            </text>)
+            .Width(60);
+
+    })
+    .RowAlternationEnabled(true)
+    .ShowRowLines(true)
+    .RemoteOperations(true)
+    .ShowBorders(true)
+    .OnCellPrepared("icono"))
+
+        </div>
+    </div>
+</div>
+
+<script src="~/js/dataGrid.js"></script>
+

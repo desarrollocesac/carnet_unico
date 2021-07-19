@@ -1,0 +1,75 @@
+﻿@using Proyecto.Web.Data.Entities
+@model Institucion
+
+@{
+    ViewData["Title"] = "Institucion";
+}
+
+
+<h2 class="intro-y text-lg font-medium mt-10">
+    Editar Institución
+</h2>
+
+<div class="grid grid-cols-12 mt-5">
+    <div class="intro-y col-span-12">
+        <div class="intro-y box p-5">
+
+            @using (Html.BeginForm("Editar", "Instituciones", FormMethod.Post, new { id = "frm-institucion", enctype = "multipart/form-data" }))
+            {
+                <input type="hidden" name="Id" value="@Model.Id" />
+                <input type="hidden" name="Logo" value="@Model.Logo" />
+                <input type="hidden" name="Estado" value="@Model.Estado" />
+
+                @(Html.DevExtreme().Form()
+                    .ColCount(2)
+                    .Items(items =>
+                    {
+                        items.AddSimple().DataField("Nombre")
+                            .ColSpan(2)
+                            .Template(@<text>
+                                @(Html.DevExtreme().TextBoxFor(m => m.Nombre))
+                            </text>);
+
+                        items.AddSimple().DataField("Sigla")
+                            .Template(@<text>
+                                @(Html.DevExtreme().TextBoxFor(m => m.Sigla))
+                            </text>);
+
+                        items.AddSimple().DataField("Rnc")
+                            .Template(@<text>
+                                @(Html.DevExtreme().TextBoxFor(m => m.Rnc))
+                            </text>);
+
+                        items.AddSimple().DataField("Correo")
+                            .Template(@<text>
+                                @(Html.DevExtreme().TextBoxFor(m => m.Correo))
+                            </text>);
+
+                        items.AddSimple().DataField("Web")
+                            .Template(@<text>
+                                @(Html.DevExtreme().TextBoxFor(m => m.Web))
+                            </text>);
+                    })
+                )
+
+                <div style="border:1px solid #d3d3d3; margin: 20px 20px 0 20px">
+                    @(Html.DevExtreme().FileUploader()
+                            .Name("logo")
+                            .SelectButtonText("Selecionar logo")
+                            .LabelText("")
+                            .Accept("image/*")
+                            .UploadMode(FileUploadMode.UseForm))
+                </div>
+
+                <br />
+
+                @(Html.DevExtreme().Button()
+                    .Text("Guardar")
+                    .Type(ButtonType.Success)
+                    .UseSubmitBehavior(true))
+            }
+
+        </div>
+    </div>
+</div>
+

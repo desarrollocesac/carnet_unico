@@ -1,0 +1,48 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="author" content="Henry Pimentel">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Recuperacion Contraseña</title>
+    <link href="~/login/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/login/login.css" rel="stylesheet" />
+</head>
+
+<body class="my-login-page">
+    <section class="h-100">
+        <div class="container h-100">
+            <div class="row justify-content-md-center h-100">
+                <div class="card-wrapper">
+                    <br />
+                    <br />
+                    <div class="card fat">
+                        <div class="card-body text-center">
+                            @*<p>Lo sentimos mucho, pero ha <b>ocurrido un error</b>.  </p>*@
+                            <p>
+                                Lo sentimos mucho, pero ha <b>ocurrido un error</b>.
+                                Por favor comunicarse con el administrador del sistema para arreglarlo lo antes posible.
+                            </p>
+                            <p>Muchas gracias por su comprensión.</p>
+                            <p></p>
+                            <p><a class="btn btn-danger" href="@Url.Action("Index","Home")">Ir Inicio</a></p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script src="~/login/jquery-3.3.1.slim.min.js"></script>
+    <script src="~/login/popper.min.js"></script>
+    <script src="~/login/bootstrap.min.js"></script>
+    <script src="~/login/login.js"></script>
+</body>
+</html>

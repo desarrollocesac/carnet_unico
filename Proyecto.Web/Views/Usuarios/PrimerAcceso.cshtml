@@ -1,0 +1,72 @@
+﻿@using Proyecto.Web.Data.Entities
+@model Usuario
+
+@{
+    Layout = null;
+
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="author" content="Henry Pimentel">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Primer Acceso</title>
+    <link href="~/login/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/login/login.css" rel="stylesheet" />
+</head>
+
+<body class="my-login-page">
+    <section class="h-100">
+        <div class="container h-100">
+            <div class="row justify-content-md-center h-100">
+                <div class="card-wrapper">
+                    <div class="brand">
+                        @*<img src="@institucion.Logo" alt="logo">*@
+                    </div>
+                    <div class="card fat">
+                        <div class="card-body">
+                            <h4 class="card-title text-center">Cambiar Contraseña por Primer Acceso</h4>
+                            <form asp-action="PrimerAcceso" method="post">
+                                <div class="form-group">
+                                    <label>Actual Contraseña</label>
+                                    <input type="password" class="form-control" name="actualContrasenia" value="" required autofocus>
+                                    <div class="invalid-feedback">
+                                        La contraseña actual es obligatoria.
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="Contrasenia">
+                                        Nueva Contraseña
+                                    </label>
+                                    <input type="password" class="form-control" name="nuevaContrasenia" required>
+                                    <div class="invalid-feedback">
+                                        La nueva contraseña es obligatoria.
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-0">
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        Cambiar Contraseña
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="footer">
+                        Copyright &copy; @DateTime.Today.Year &mdash;
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script src="~/login/jquery-3.3.1.slim.min.js"></script>
+    <script src="~/login/popper.min.js"></script>
+    <script src="~/login/bootstrap.min.js"></script>
+    <script src="~/login/login.js"></script>
+</body>
+</html>

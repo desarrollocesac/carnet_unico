@@ -1,0 +1,122 @@
+﻿@using Proyecto.Web.Data.Dtos
+@model UsuarioDto
+
+@{
+    ViewData["Title"] = "Usuario";
+
+    bool passwordSoloLectura = ViewBag.PasswordSoloLectura;
+}
+
+<h2 class="intro-y text-lg font-medium mt-10">
+    Crear o Editar un Usuario
+</h2>
+
+<div class="grid grid-cols-12 mt-5">
+    <div class="intro-y col-span-12">
+        <div class="intro-y box p-5">
+
+            @using (Html.BeginForm("Guardar", "Usuarios", FormMethod.Post, new { id = "frm-usuario", enctype = "multipart/form-data" }))
+            {
+                <input type="hidden" name="Id" value="@Model.Id" />
+
+                @(Html.DevExtreme().Form()
+                    .ColCount(2)
+                    .Items(items =>
+                    {
+                        items.AddSimple().DataField("Nombres")
+                        .ColSpan(2)
+                        .Label(x => x.Text("Nombres"))
+                        .ValidationRules(x => x.AddRequired()
+                            .Message("El nombre es obligatorio"))
+                        .Template(@<text>
+                            @(Html.DevExtreme().TextBoxFor(m => m.Nombres))
+                        </text>);
+
+                        items.AddSimple().DataField("UserName")
+                        .Label(x => x.Text("Nombre Usuario"))
+                        .ValidationRules(x => x.AddRequired()
+                            .Message("El nombre usuario es obligatorio."))
+                        .Template(@<text>
+                            @(Html.DevExtreme().TextBoxFor(m => m.UserName)
+                                            .ReadOnly(passwordSoloLectura))
+                        </text>);
+
+                        items.AddSimple().DataField("Password")
+                        .Label(x => x.Text("Contraseña"))
+                        .ValidationRules(x => x.AddRequired()
+                            .Message("La contraseña es obligatoria."))
+                        .Template(@<text>
+                            @(Html.DevExtreme()
+                                .TextBoxFor(m => m.Password)
+                                    .ReadOnly(passwordSoloLectura)
+                                    .Mode(TextBoxMode.Password))
+                        </text>);
+
+                        items.AddSimple().DataField("Email")
+                        .Label(x => x.Text("Correo"))
+                        .ValidationRules(x => x.AddRequired()
+                            .Message("El correo es obligatorio."))
+                        .Template(@<text>
+                            @(Html.DevExtreme()
+                                .TextBoxFor(m => m.Email)
+                                    .Mode(TextBoxMode.Email))
+                        </text>);
+
+                        items.AddSimple().DataField("PhoneNumber")
+                        .Label(x => x.Text("Telefono"))
+                        .ValidationRules(x => x.AddRequired()
+                            .Message("El telefono es obligatorio."))
+                        .Template(@<text>
+                            @(Html.DevExtreme()
+                                .TextBoxFor(m => m.PhoneNumber)
+                                    .Mask("(YX0)-000-0000")
+                                    .MaskRules(new { X = new JS("/[0,2]/"), Y = new JS("/[8]/") })
+                                    .MaskInvalidMessage("El teléfono debe de tener el formato correcto.")
+                                    .UseMaskedValue(true))
+                        </text>);
+
+                items.AddSimple().DataField("Privilegio")
+                        .Label(x => x.Text("Privilegio"))
+                        .ValidationRules(x => x.AddRequired()
+                            .Message("El privilegio es obligatorio."))
+                        .Template(@<text>
+                            @(Html.DevExtreme()
+                                .SelectBoxFor(m => m.Privilegio)
+                                    .DataSource(new JS("privilegios"))
+                                    .DisplayExpr("Nombre")
+                                    .ValueExpr("Nombre"))
+                        </text>);
+
+                items.AddSimple().DataField("Estado")
+                    .Label(x => x.Text("Activo"))
+                    .Template(@<text>
+                            @(Html.DevExtreme().CheckBoxFor(m => m.Estado))
+                        </text>);
+
+                    })
+                )
+
+                <div style="border:1px solid #d3d3d3; margin: 20px 20px 0 20px">
+                    @(Html.DevExtreme().FileUploader()
+                            .Name("fotousuario")
+                            .SelectButtonText("Selecionar foto usuario")
+                            .LabelText("")
+                            .Accept("image/*")
+                            .UploadMode(FileUploadMode.UseForm))
+                </div>
+
+                <br />
+
+                <a class="btn btn-danger" href="@Url.Action("Index","Usuarios")">Cancelar</a>
+
+                @(Html.DevExtreme().Button()
+                    .Text("Guardar")
+                    .Type(ButtonType.Success)
+                    .UseSubmitBehavior(true))
+            }
+
+        </div>
+    </div>
+</div>
+
+<script src="~/js/datos/privilegios.js"></script>
