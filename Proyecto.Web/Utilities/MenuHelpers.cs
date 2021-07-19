@@ -69,22 +69,7 @@ namespace Proyecto.Web.Utilities
             { 
                 //Modulo de Configuracion
                 new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Instituciones"},
-                new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Recintos"},
-                new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Sistemas"},
                 new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Usuarios"},
-                new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Roles"},
-
-                //Modulo de Academico
-                new MenuControladorDto(){Menu = "Academico", Controlador = "PeriodosAcademicos"},
-
-
-                //Modulo de Admision
-                new MenuControladorDto(){Menu = "Admision", Controlador = "DatosAspirantes"},
-                new MenuControladorDto(){Menu = "Admision", Controlador = "EvaluacionesAspirantes"},
-                new MenuControladorDto(){Menu = "Admision", Controlador = "ExpedientesAspirantes"},
-                new MenuControladorDto(){Menu = "Admision", Controlador = "ParametrosAdmisiones"},
-                new MenuControladorDto(){Menu = "Admision", Controlador = "ReportesAdmision"},
-                
 
                 //Modulo de Dashboard
                 new MenuControladorDto(){Menu = "Dashboard", Controlador ="TableroGestion"},
