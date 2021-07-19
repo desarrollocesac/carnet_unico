@@ -24,6 +24,7 @@ namespace Proyecto.Web.Data
         public DbSet<Categoria> CategoriaSet { get; set; }
         public DbSet<Personal> PersonalSet { get; set; }
         public DbSet<PuestoServicio> PuestoServicioSet { get; set; }
+        public DbSet<PersonalServicio> PersonalServicioSet { get; set; }
 
 
         public virtual async Task<int> SaveChangesAsync(string usuarioId = null)

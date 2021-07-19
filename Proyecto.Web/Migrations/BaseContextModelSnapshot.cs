@@ -325,6 +325,49 @@ namespace Proyecto.Web.Migrations
                     b.ToTable("Personal");
                 });
 
+            modelBuilder.Entity("Proyecto.Web.Data.Entities.PuestoServicio", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<bool>("Eliminada")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("Estado")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTimeOffset?>("FechaCreacion")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTimeOffset?>("FechaEliminacion")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTimeOffset?>("FechaModificacion")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
+                        .HasMaxLength(100);
+
+                    b.Property<string>("UsuarioCreacion")
+                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
+                        .HasMaxLength(50);
+
+                    b.Property<string>("UsuarioEliminacion")
+                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
+                        .HasMaxLength(50);
+
+                    b.Property<string>("UsuarioModificacion")
+                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
+                        .HasMaxLength(50);
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PuestoServicio");
+                });
+
             modelBuilder.Entity("Proyecto.Web.Data.Entities.Usuario", b =>
                 {
                     b.Property<string>("Id")
