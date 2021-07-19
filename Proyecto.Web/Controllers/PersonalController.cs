@@ -45,7 +45,6 @@ namespace Proyecto.Web.Controllers
 
             if (!TryValidateModel(entidad))
                 return BadRequest("El Personal no es válido.");
-
             
             entidad.Estado = true;
 

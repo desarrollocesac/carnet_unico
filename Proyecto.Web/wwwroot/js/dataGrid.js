@@ -35,7 +35,10 @@ function nuevaCategoria() {
 }
 
 function nuevoPersonal() {
-    $('#gridPersonal
-        ').dxDataGrid("instance").addRow();
+    $('#gridPersonal').dxDataGrid("instance").addRow();
+}
+
+function nuevoPuesto() {
+    $('#gridPuesto').dxDataGrid("instance").addRow();
 }
 

@@ -38,7 +38,7 @@
         columns.AddFor(m => m.Rango)
             .Width(110)
             .Lookup(l => l
-                .DataSource(new JS("rango"))
+                .DataSource(new JS("rangos"))
                 .DisplayExpr("Nombre")
                 .ValueExpr("Nombre"));
 
@@ -74,7 +74,7 @@
 
         columns.AddFor(m => m.Estado)
             .Caption("Activa")
-            .Width(100);
+            .Width(85);
 
     })
     .RowAlternationEnabled(true)
@@ -100,7 +100,7 @@
             .Title("Registrar o Editar un Personal")
             .ShowTitle(true)
             .Width(800)
-            .Height(400)
+            .Height(440)
             .Position(pos => pos
                 .My(HorizontalAlignment.Center, VerticalAlignment.Center)
                 .At(HorizontalAlignment.Center, VerticalAlignment.Center)
@@ -113,7 +113,7 @@
                 i.AddSimpleFor(x => x.Institucion);
                 i.AddSimpleFor(x => x.Rango);
                 i.AddSimpleFor(x => x.Nombre).ColSpan(2);
-                i.AddSimpleFor(x => x.Nombre).ColSpan(2);
+                i.AddSimpleFor(x => x.Apellido).ColSpan(2);
                 i.AddSimpleFor(x => x.Sexo);
                 i.AddSimpleFor(x => x.Telefono);
                 i.AddSimpleFor(x => x.CategoriaId);
