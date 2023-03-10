@@ -34,7 +34,8 @@ namespace Proyecto.Web.Common
 
             if (nombreUnico != null)
             {
-                resultado = ruta + "/" + nombreUnico;
+                //resultado = ruta + "/" + nombreUnico;
+                resultado = nombreUnico;
             }
 
             return resultado;

@@ -1,0 +1,175 @@
+﻿
+@{
+    ViewData["Title"] = "Carnet";
+}
+
+<h2 class="intro-y text-lg font-medium mt-10">
+    Administración de Carnets
+</h2>
+
+<div class="grid grid-cols-12 mt-5">
+    <div class="intro-y col-span-12">
+        <div class="intro-y box p-5">
+
+            @(Html.DevExtreme().Button()
+                              .ID("add-item")
+                              .Text("Nuevo Carnet")
+                              .Type(ButtonType.Success)
+                              .OnClick(@<text>
+
+                                    function(){
+                                            window.location = "@Url.Action("NuevoEditar", "Carnetizaciones")";
+                                            }
+
+                                </text>)
+                              )
+
+            <br />
+            <br />
+
+            @(Html.DevExtreme().DataGrid<Proyecto.Web.Data.Entities.Carnetizacion>()
+                        .ID("gridCarnet")
+                            .DataSource(d => d.Mvc()
+                            .Controller("Carnetizaciones")
+                            .LoadAction("VerTodo")
+                            .UpdateAction("Actualizar")
+                            .DeleteAction("Anular")
+                            .Key("Id")
+                        )
+                        .Columns(columns => {
+
+                            columns.AddFor(m => m.Id).Visible(false);
+
+                            columns.AddFor(m => m.Codigo)
+                                .Caption("#")
+                                .AllowEditing(false)
+                                .Width(50);
+
+                            columns.AddFor(m => m.EmpleadoId)
+                                .Caption("Nombre")
+                                .AllowEditing(false)
+                                .Width(250)
+                                .Lookup(l => l
+                                    .DataSource(d => d.Mvc().Controller("Empleados")
+                                        .LoadAction("VerTodo").Key("Id"))
+                                    .DisplayExpr("NombreCompleto")
+                                    .ValueExpr("Id"));
+
+                            columns.AddFor(x => x.CargoId)
+                                .Caption("Cargo")
+                                .AllowEditing(false)
+                                .Lookup(l => l
+                                    .DataSource(d => d.Mvc().Controller("Cargos")
+                                        .LoadAction("VerTodo").Key("Id"))
+                                    .DisplayExpr("Nombre")
+                                    .ValueExpr("Id"));
+
+                            columns.AddFor(x => x.SociedadId)
+                                .Caption("Institución")
+                                .AllowEditing(false)
+                                .Lookup(l => l
+                                    .DataSource(d => d.Mvc().Controller("Sociedades")
+                                        .LoadAction("VerTodo").Key("Id"))
+                                    .DisplayExpr("Nombre")
+                                    .ValueExpr("Id"));
+
+                            columns.AddFor(x => x.Expiracion)
+                                .Caption("Expiración")
+                                .AllowEditing(false)
+                                .Width(105);
+
+                            columns.AddFor(x => x.CodigoNfc)
+                                .Caption("NFC")
+                                .AllowEditing(false)
+                                .Width(80);
+
+                            columns.AddFor(x => x.Ancho)
+                                .Caption("Ancho")
+                                .AllowEditing(false)
+                                .Width(50);
+
+                            columns.AddFor(x => x.Altura)
+                                .Caption("Altura")
+                                .AllowEditing(false)
+                                .Width(50);
+
+                            columns.AddFor(x => x.Horizontal)
+                                .Caption("Alin. Hor.")
+                                .AllowEditing(false)
+                                .Width(50);
+
+                            columns.AddFor(x => x.Vertical)
+                                .Caption("Alin. Vert.")
+                                .AllowEditing(false)
+                                .Width(50);
+
+                            columns.AddFor(m => m.Estado)
+                                .Caption("Estado")
+                                .Width(70);
+
+                            columns.Add()
+                                .Type(GridCommandColumnType.Buttons)
+                                .Width(100)
+                                .Buttons(b => {
+
+                                    b.Add()
+                                        .Hint("Editar Carnet")
+                                        .Icon("edit")
+                                        .OnClick("editar");
+
+                                    //b.Add()
+                                    //    .Hint("Ver Carnet")
+                                    //    .Icon("card")
+                                    //    .OnClick("ver");
+
+                                    b.Add()
+                                        .Hint("Imprimir Carnet")
+                                        .Icon("print")
+                                        .OnClick("imprimir");
+
+                                    b.Add()
+                                        .Name(GridColumnButtonName.Delete);
+
+                                });
+
+                        })
+                        .RowAlternationEnabled(true)
+                        .ShowRowLines(true)
+                        .Paging(p => p.PageSize(10))
+                        .Pager(p => p.ShowInfo(true))
+                        .FilterRow(f => f.Visible(true))
+                        .RemoteOperations(true)
+                        .AllowColumnResizing(true)
+                        .AllowColumnReordering(true)
+                        //.HeaderFilter(f => f.Visible(true))
+                        //.SearchPanel(s => s
+                        //    .Visible(true)
+                        //    .Width(250)
+                        //    .Placeholder("Buscar"))
+                        .ShowBorders(true)
+                        .Editing(e => e
+                        .Mode(GridEditMode.Cell)
+                        .AllowAdding(false)
+                        .AllowDeleting(true)
+                        .AllowUpdating(true))
+                        .OnCellPrepared("icono"))
+        </div>
+    </div>
+</div>
+<script src="~/js/dataGrid.js"></script>
+
+<script>
+    function editar(e) {
+        window.location = "../Carnetizaciones/NuevoEditar/" + e.row.data.Id;
+    }
+
+    function ver(e) {
+        window.location = "../Carnetizaciones/Ver/" + e.row.data.Id;
+    }
+
+    function imprimir(e) {
+        window.open('../Carnetizaciones/Imprimir/' + e.row.data.Id, '_blank');
+        //window.location = "/Carnetizaciones/Imprimir/" + e.row.data.Id;
+    }
+</script>
+

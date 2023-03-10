@@ -145,7 +145,7 @@ namespace Proyecto.Web.Migrations
                     b.ToTable("AspNetUserTokens");
                 });
 
-            modelBuilder.Entity("Proyecto.Web.Data.Entities.Categoria", b =>
+            modelBuilder.Entity("Proyecto.Web.Data.Entities.Cargo", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -168,8 +168,8 @@ namespace Proyecto.Web.Migrations
 
                     b.Property<string>("Nombre")
                         .IsRequired()
-                        .HasColumnType("varchar(150) CHARACTER SET utf8mb4")
-                        .HasMaxLength(150);
+                        .HasColumnType("varchar(200) CHARACTER SET utf8mb4")
+                        .HasMaxLength(200);
 
                     b.Property<string>("UsuarioCreacion")
                         .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
@@ -185,7 +185,181 @@ namespace Proyecto.Web.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categoria");
+                    b.ToTable("CargoSet");
+                });
+
+            modelBuilder.Entity("Proyecto.Web.Data.Entities.Carnetizacion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<float?>("Altura")
+                        .HasColumnType("float");
+
+                    b.Property<float?>("Ancho")
+                        .HasColumnType("float");
+
+                    b.Property<Guid>("CargoId")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<string>("CarnetAtras")
+                        .HasColumnType("varchar(200) CHARACTER SET utf8mb4")
+                        .HasMaxLength(200);
+
+                    b.Property<string>("CarnetFrente")
+                        .HasColumnType("varchar(200) CHARACTER SET utf8mb4")
+                        .HasMaxLength(200);
+
+                    b.Property<int>("Codigo")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CodigoNfc")
+                        .HasColumnType("varchar(80) CHARACTER SET utf8mb4")
+                        .HasMaxLength(80);
+
+                    b.Property<bool>("Eliminada")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("EmpleadoId")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<bool>("Estado")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("Expiracion")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTimeOffset?>("FechaCreacion")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTimeOffset?>("FechaEliminacion")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTimeOffset?>("FechaModificacion")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<float?>("Horizontal")
+                        .HasColumnType("float");
+
+                    b.Property<string>("RutaFoto")
+                        .HasColumnType("varchar(200) CHARACTER SET utf8mb4")
+                        .HasMaxLength(200);
+
+                    b.Property<Guid>("SociedadId")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<string>("UsuarioCreacion")
+                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
+                        .HasMaxLength(50);
+
+                    b.Property<string>("UsuarioEliminacion")
+                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
+                        .HasMaxLength(50);
+
+                    b.Property<string>("UsuarioModificacion")
+                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
+                        .HasMaxLength(50);
+
+                    b.Property<float?>("Vertical")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CargoId");
+
+                    b.HasIndex("EmpleadoId");
+
+                    b.HasIndex("SociedadId");
+
+                    b.ToTable("CarnetizacionSet");
+                });
+
+            modelBuilder.Entity("Proyecto.Web.Data.Entities.Empleado", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<string>("Apellido")
+                        .IsRequired()
+                        .HasColumnType("varchar(250) CHARACTER SET utf8mb4")
+                        .HasMaxLength(250);
+
+                    b.Property<string>("Cedula")
+                        .IsRequired()
+                        .HasColumnType("varchar(40) CHARACTER SET utf8mb4")
+                        .HasMaxLength(40);
+
+                    b.Property<bool>("Eliminada")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("Estado")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTimeOffset?>("FechaCreacion")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTimeOffset?>("FechaEliminacion")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTimeOffset?>("FechaModificacion")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("varchar(250) CHARACTER SET utf8mb4")
+                        .HasMaxLength(250);
+
+                    b.Property<string>("UsuarioCreacion")
+                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
+                        .HasMaxLength(50);
+
+                    b.Property<string>("UsuarioEliminacion")
+                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
+                        .HasMaxLength(50);
+
+                    b.Property<string>("UsuarioModificacion")
+                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
+                        .HasMaxLength(50);
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EmpleadoSet");
+                });
+
+            modelBuilder.Entity("Proyecto.Web.Data.Entities.ExcelCarnetViejos", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Apellido")
+                        .HasColumnType("varchar(150) CHARACTER SET utf8mb4")
+                        .HasMaxLength(150);
+
+                    b.Property<string>("Cargo")
+                        .HasColumnType("varchar(150) CHARACTER SET utf8mb4")
+                        .HasMaxLength(150);
+
+                    b.Property<string>("Fecha")
+                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
+                        .HasMaxLength(50);
+
+                    b.Property<string>("Institucion")
+                        .HasColumnType("varchar(150) CHARACTER SET utf8mb4")
+                        .HasMaxLength(150);
+
+                    b.Property<string>("Nombre")
+                        .HasColumnType("varchar(150) CHARACTER SET utf8mb4")
+                        .HasMaxLength(150);
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ExcelCarnetViejos");
                 });
 
             modelBuilder.Entity("Proyecto.Web.Data.Entities.Institucion", b =>
@@ -253,79 +427,7 @@ namespace Proyecto.Web.Migrations
                     b.ToTable("Instituciones");
                 });
 
-            modelBuilder.Entity("Proyecto.Web.Data.Entities.Personal", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("binary(16)");
-
-                    b.Property<string>("Apellido")
-                        .IsRequired()
-                        .HasColumnType("varchar(150) CHARACTER SET utf8mb4")
-                        .HasMaxLength(150);
-
-                    b.Property<Guid>("CategoriaId")
-                        .HasColumnType("binary(16)");
-
-                    b.Property<bool>("Eliminada")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<bool>("Estado")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<DateTimeOffset?>("FechaCreacion")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<DateTimeOffset?>("FechaEliminacion")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<DateTimeOffset?>("FechaModificacion")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<string>("Grupo")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
-
-                    b.Property<string>("Institucion")
-                        .HasColumnType("varchar(150) CHARACTER SET utf8mb4")
-                        .HasMaxLength(150);
-
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasColumnType("varchar(150) CHARACTER SET utf8mb4")
-                        .HasMaxLength(150);
-
-                    b.Property<string>("Rango")
-                        .IsRequired()
-                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
-                        .HasMaxLength(100);
-
-                    b.Property<string>("Sexo")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
-
-                    b.Property<string>("Telefono")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
-
-                    b.Property<string>("UsuarioCreacion")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
-
-                    b.Property<string>("UsuarioEliminacion")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
-
-                    b.Property<string>("UsuarioModificacion")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Personal");
-                });
-
-            modelBuilder.Entity("Proyecto.Web.Data.Entities.PuestoServicio", b =>
+            modelBuilder.Entity("Proyecto.Web.Data.Entities.Sociedad", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -348,8 +450,8 @@ namespace Proyecto.Web.Migrations
 
                     b.Property<string>("Nombre")
                         .IsRequired()
-                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
-                        .HasMaxLength(100);
+                        .HasColumnType("varchar(200) CHARACTER SET utf8mb4")
+                        .HasMaxLength(200);
 
                     b.Property<string>("UsuarioCreacion")
                         .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
@@ -365,7 +467,7 @@ namespace Proyecto.Web.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("PuestoServicio");
+                    b.ToTable("SociedadSet");
                 });
 
             modelBuilder.Entity("Proyecto.Web.Data.Entities.Usuario", b =>
@@ -500,6 +602,27 @@ namespace Proyecto.Web.Migrations
                     b.HasOne("Proyecto.Web.Data.Entities.Usuario", null)
                         .WithMany()
                         .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Proyecto.Web.Data.Entities.Carnetizacion", b =>
+                {
+                    b.HasOne("Proyecto.Web.Data.Entities.Cargo", "Cargo")
+                        .WithMany()
+                        .HasForeignKey("CargoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Proyecto.Web.Data.Entities.Empleado", "Empleado")
+                        .WithMany()
+                        .HasForeignKey("EmpleadoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Proyecto.Web.Data.Entities.Sociedad", "Sociedad")
+                        .WithMany()
+                        .HasForeignKey("SociedadId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

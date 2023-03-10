@@ -1,0 +1,163 @@
+﻿@model Proyecto.Web.Data.Entities.Carnetizacion
+
+
+@{
+    ViewData["Title"] = "Carnet";
+
+    string id = ViewBag.IdCarnetizacion;
+}
+
+<h2 class="intro-y text-lg font-medium mt-10">
+    Agregar o Editar un Carnet
+</h2>
+
+<div class="grid grid-cols-12 mt-5">
+    <div class="intro-y col-span-12">
+        <div class="intro-y box p-5">
+
+            @using (Html.BeginForm("Guardar", "Carnetizaciones", FormMethod.Post, new { id = "frm-datosEstudainte", enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.HiddenFor(m => m.Id);
+                @*@Html.HiddenFor(m => m.Codigo);*@
+                @*@Html.HiddenFor(m => m.Estado);*@
+                @Html.HiddenFor(m => m.CarnetFrente);
+                @Html.HiddenFor(m => m.CarnetAtras);
+                @Html.HiddenFor(m => m.RutaFoto);
+
+                @(Html.DevExtreme().Form()
+                .ColCount(4)
+                .Items(i => {
+
+                i.AddSimple().DataField("")
+                    .ColSpan(2)
+                    .Label(l => l.Text("Numero"))
+                    .ValidationRules(x => x.AddRequired()
+                        .Message("Numero es Obligatorio."))
+                    .Template(@<text>
+                        @(Html.DevExtreme().NumberBoxFor(m => m.Codigo))
+                    </text>);
+
+                i.AddSimple().DataField("")
+                        .ColSpan(2)
+                        .Label(l => l.Text("Nombre"))
+                        .ValidationRules(v => v.AddRequired()
+                            .Message("Nombre Obligatorio."))
+                        .Template(@<text>
+                                @(Html.DevExtreme().SelectBoxFor(m => m.EmpleadoId)
+                                        .SearchEnabled(true)
+                                        .DataSource(d => d.Mvc().Controller("Empleados")
+                                            .LoadAction("VerTodo").Key("Id"))
+                                        .DisplayExpr("NombreCompleto")
+                                        .ValueExpr("Id"))
+                            </text>);
+
+                        i.AddSimple().DataField("")
+                            .ColSpan(2)
+                            .Label(l => l.Text("Cargo"))
+                            .ValidationRules(v => v.AddRequired()
+                                .Message("Cargo Obligatorio."))
+                            .Template(@<text>
+                                @(Html.DevExtreme().SelectBoxFor(m => m.CargoId)
+                                        .SearchEnabled(true)
+                                        .DataSource(d => d.Mvc().Controller("Cargos")
+                                            .LoadAction("VerTodo").Key("Id"))
+                                        .DisplayExpr("Nombre")
+                                        .ValueExpr("Id"))
+                            </text>);
+
+                        i.AddSimple().DataField("")
+                            .ColSpan(2)
+                            .Label(l => l.Text("Institución"))
+                            .ValidationRules(v => v.AddRequired()
+                                .Message("Institución Obligatorio."))
+                            .Template(@<text>
+                                @(Html.DevExtreme().SelectBoxFor(m => m.SociedadId)
+                                        .SearchEnabled(true)
+                                        .DataSource(d => d.Mvc().Controller("Sociedades")
+                                            .LoadAction("VerTodo").Key("Id"))
+                                        .DisplayExpr("Nombre")
+                                        .ValueExpr("Id"))
+                            </text>);
+
+                        i.AddSimple().DataField("")
+                            .ColSpan(2)
+                            .Label(l => l.Text("Expiración"))
+                            .Template(@<text>
+                                @(Html.DevExtreme().DateBoxFor(m => m.Expiracion))
+                            </text>);
+
+                        i.AddSimple().DataField("")
+                            .ColSpan(2)
+                            .Label(l => l.Text("Codigo NFC"))
+                            .Template(@<text>
+                                @(Html.DevExtreme().TextBoxFor(m => m.CodigoNfc))
+                            </text>);
+
+                        i.AddSimple().DataField("")
+                            .Label(l => l.Text("Ancho"))
+                            .Template(@<text>
+                                @(Html.DevExtreme().NumberBoxFor(m => m.Ancho))
+                            </text>);
+
+                        i.AddSimple().DataField("")
+                                .Label(l => l.Text("Altura"))
+                                .Template(@<text>
+                                    @(Html.DevExtreme().NumberBoxFor(m => m.Altura))
+                                </text>);
+
+                            i.AddSimple().DataField("")
+                                .Label(l => l.Text("Alin. Hor."))
+                                .Template(@<text>
+                                    @(Html.DevExtreme().NumberBoxFor(m => m.Horizontal))
+                                </text>);
+
+                    i.AddSimple().DataField("")
+                                .Label(l => l.Text("Alin. Vert."))
+                                .Template(@<text>
+                                    @(Html.DevExtreme().NumberBoxFor(m => m.Vertical))
+                                </text>);
+
+
+                        i.AddSimple().DataField("")
+                            .ColSpan(2)
+                            .Label(l => l.Text("Foto"))
+                            .Template(@<text>
+                                    <div style="border:1px solid #d3d3d3;">
+                                            @(Html.DevExtreme().FileUploader()
+                                                    .Name("fotoEmpleado")
+                                                    .SelectButtonText("Selecionar Foto")
+                                                    .Accept("image/*")
+                                                    .UploadMode(FileUploadMode.UseForm))
+                                    </div>
+                            </text>);
+
+                        i.AddSimple().DataField("")
+                            .ColSpan(2)
+                            .Label(l => l.Text("Estado"))
+                            .Template(@<text>
+                                @(Html.DevExtreme().CheckBoxFor(m => m.Estado))
+                            </text>);
+
+                        i.AddButton()
+                                .ColSpan(4)
+                                .HorizontalAlignment(HorizontalAlignment.Right)
+                                .ButtonOptions(x =>
+                                {
+
+                                    x.Text("Guardar")
+                                        .Type(ButtonType.Success)
+                                        .UseSubmitBehavior(true);
+
+                                });
+                    })
+
+                )
+
+            }
+
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,81 @@
+﻿
+
+* {
+    margin: 00px;
+    padding: 00px;
+}
+
+/*.container {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    flex-direction: row;
+}*/
+
+.font {
+    height: 552px;
+    width: 334px;
+    position: relative;
+    border-radius: 10px;
+    background-image: url('../images/basecarnet/carnetFrente01.jpg');
+    background-size: 334px 552px;
+    background-repeat: no-repeat;
+}
+
+.arriba img {
+    height: 180px;
+    width: 180px;
+    background-color: #e6ebe0;
+    border-radius: 90px;
+    position: absolute;
+    top: 118px;
+    left: 75px;
+    object-fit: content;
+    /*border: 3px solid rgba(255, 255, 255, .2);*/
+}
+
+.detalle-izquierdo {
+    width: 160px;
+    position: absolute;
+    top: 330px;
+    text-transform:capitalize;
+    /*font-family:Arial;*/
+    font-size: 22px;
+    margin-left: 5px;
+}
+
+.detalle-derecho-arriba {
+    width: 160px;
+    position: absolute;
+    top: 330px;
+    text-transform: capitalize;
+    /*font-family: Arial;*/
+    font-size: 20px;
+    margin-left: 185px;
+}
+
+.detalle-derecho-abajo {
+    width: 160px;
+    position: absolute;
+    top: 360px;
+    text-transform: capitalize;
+    /*font-family: Arial;*/
+    font-size: 20px;
+    margin-left: 185px;
+}
+
+.pie-pagina-izquierdo {
+    text-align: center;
+    color: white;
+    width: 100%;
+    position: absolute;
+    top: 525px;
+    text-transform: capitalize;
+    /*font-family:Arial;*/
+    font-size: 14px;
+    margin-left: 5px;
+}

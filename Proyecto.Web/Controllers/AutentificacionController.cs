@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Proyecto.Web.Common;
 using Proyecto.Web.Data;
 using Proyecto.Web.Data.Entities;
+using Proyecto.Web.ManipulacionImagen;
 using Proyecto.Web.ViewModels;
 using System.Threading.Tasks;
 
@@ -51,6 +52,9 @@ namespace Proyecto.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel usuario)
         {
+            //usuario.NombreUsuario = "usuario";
+            //usuario.Contrasenia = "usuario";
+            
             if (ModelState.IsValid)
             {
                 var resultado = await _signInManager.PasswordSignInAsync(usuario.NombreUsuario, usuario.Contrasenia,
@@ -60,14 +64,23 @@ namespace Proyecto.Web.Controllers
                 {
                     var entidad = await _userManager.FindByNameAsync(usuario.NombreUsuario);
 
-                    if (!entidad.PrimerAcceso)
-                        return RedirectToAction("PrimerAcceso", "Usuarios");
-                    
-                    return Redirect(usuario.ReturnUrl ?? "/Home/Index");
+                    if (entidad.Privilegio == "Administrador")
+                    {
+                        if (!entidad.PrimerAcceso)
+                            return RedirectToAction("PrimerAcceso", "Usuarios");
+
+                        //return Redirect(usuario.ReturnUrl ?? "/Carnetizaciones/Index");
+
+                        return RedirectToAction("Index", "Carnetizaciones");
+                    }
+                    else
+                    {
+                        return RedirectToAction("Login");
+                    }
                 }
                 else
                 {
-                    return RedirectToAction("Login");
+                    
                 }
             }
 

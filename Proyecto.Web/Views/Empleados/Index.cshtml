@@ -1,0 +1,97 @@
+﻿
+@{
+    ViewData["Title"] = "Empleados";
+}
+
+<h2 class="intro-y text-lg font-medium mt-10">
+    Administración Empleados
+</h2>
+
+<div class="grid grid-cols-12 mt-5">
+    <div class="intro-y col-span-12">
+        <div class="intro-y box p-5">
+
+            @(Html.DevExtreme().Button()
+                              .ID("add-item")
+                              .Text("Nuevo Empleado")
+                              .Type(ButtonType.Success)
+                              .OnClick("nuevoEmpleado")
+                              )
+
+            <br />
+            <br />
+
+            @(Html.DevExtreme().DataGrid<Proyecto.Web.Data.Entities.Empleado>()
+                        .ID("gridEmpleado")
+                            .DataSource(d => d.Mvc()
+                            .Controller("Empleados")
+                            .LoadAction("VerTodo")
+                            .InsertAction("Agregar")
+                            .UpdateAction("Actualizar")
+                            .DeleteAction("Eliminar")
+                            .Key("Id")
+    )
+    .Columns(columns => {
+
+        columns.AddFor(m => m.Id).Visible(false);
+
+        columns.AddFor(m => m.Nombre);
+
+        columns.AddFor(m => m.Apellido);
+
+        columns.AddFor(m => m.Cedula);
+
+        columns.AddFor(m => m.Estado)
+            .Caption("Activa")
+            .Width(100);
+
+    })
+    .RowAlternationEnabled(true)
+    .ShowRowLines(true)
+    .Paging(p => p.PageSize(10))
+    .Pager(p => p.ShowInfo(true))
+    .FilterRow(f => f.Visible(true))
+    .RemoteOperations(true)
+    .AllowColumnResizing(true)
+    .AllowColumnReordering(true)
+    //.HeaderFilter(f => f.Visible(true))
+    //.SearchPanel(s => s
+    //    .Visible(true)
+    //    .Width(250)
+    //    .Placeholder("Buscar"))
+    .ShowBorders(true)
+    .Editing(e => e
+        .Mode(GridEditMode.Popup)
+        .AllowAdding(false)
+        .AllowDeleting(true)
+        .AllowUpdating(true)
+        .Popup(p => p
+            .Title("Agregar o Editar una Empleado")
+            .ShowTitle(true)
+            .Width(800)
+            .Height(270)
+            .Position(pos => pos
+                .My(HorizontalAlignment.Center, VerticalAlignment.Center)
+                .At(HorizontalAlignment.Center, VerticalAlignment.Center)
+                .Of(new JS("window")
+                )
+                )
+            )
+            .Form(f => f.Items(i =>
+            {
+                i.AddSimpleFor(x => x.Nombre);
+                i.AddSimpleFor(x => x.Apellido);
+                i.AddSimpleFor(x => x.Cedula)
+                    .Editor(e => e.TextBox()
+                        .Mask("000-0000000-0")
+                        .MaskInvalidMessage("La cedula debe de tener el formato correcto.")
+                        .UseMaskedValue(true));
+                i.AddSimpleFor(x => x.Estado);
+            }))
+        )
+        .OnCellPrepared("icono"))
+        </div>
+    </div>
+</div>
+<script src="~/js/dataGrid.js"></script>
+

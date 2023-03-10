@@ -71,14 +71,11 @@ namespace Proyecto.Web.Utilities
                 new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Instituciones"},
                 new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Usuarios"},
 
-                //Modulo de Dashboard
-                new MenuControladorDto(){Menu = "Dashboard", Controlador ="TableroGestion"},
-                new MenuControladorDto(){Menu = "Dashboard", Controlador ="Home"},
-
                 //Modulo de Servicios
-                new MenuControladorDto(){Menu = "Servicios", Controlador ="Categorias"},
-                new MenuControladorDto(){Menu = "Servicios", Controlador ="Personal"},
-                new MenuControladorDto(){Menu = "Servicios", Controlador ="PuestosServicios"},
+                new MenuControladorDto(){Menu = "Carnetizaciones", Controlador ="Sociedades"},
+                new MenuControladorDto(){Menu = "Carnetizaciones", Controlador ="Cargos"},
+                new MenuControladorDto(){Menu = "Carnetizaciones", Controlador ="Empleados"},
+                new MenuControladorDto(){Menu = "Carnetizaciones", Controlador ="Carnetizaciones"},
             };
 
             return lista;

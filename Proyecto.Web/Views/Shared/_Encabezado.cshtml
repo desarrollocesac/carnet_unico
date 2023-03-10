@@ -1,7 +1,7 @@
 ﻿<div class="top-bar">
     <!-- BEGIN: Breadcrumb -->
     @*<div class="-intro-x breadcrumb mr-auto hidden sm:flex"> <a href="">Application</a> <i data-feather="chevron-right" class="breadcrumb__icon"></i> <a href="" class="breadcrumb--active">Dashboard</a> </div>*@
-    <div class="-intro-x breadcrumb mr-auto hidden sm:flex"> <span class="breadcrumb--active">SISTEMA DE GESTIÓN DE SERVICIOS CESAC</span></div>
+    <div class="-intro-x breadcrumb mr-auto hidden sm:flex"> <span class="breadcrumb--active">SISTEMA CARNETIZACIÓN CESAC</span></div>
     <!-- END: Breadcrumb -->
     <!-- BEGIN: Notifications -->
     
@@ -45,7 +45,7 @@
                 <div class="p-2">
                     @*<a href="@Url.Action("PerfilUsuario", "Usuarios")" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-theme-1 dark:hover:bg-dark-3 rounded-md"> <i data-feather="user" class="w-4 h-4 mr-2"></i> Ver Perfil </a>*@
                     <a href="@Url.Action("CambiarContrasenia","Usuarios")" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-theme-1 dark:hover:bg-dark-3 rounded-md"> <i data-feather="lock" class="w-4 h-4 mr-2"></i> Cambiar Contraseña </a>
-                    <a href="" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-theme-1 dark:hover:bg-dark-3 rounded-md"> <i data-feather="help-circle" class="w-4 h-4 mr-2"></i> Ayuda </a>
+                    @*<a href="" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-theme-1 dark:hover:bg-dark-3 rounded-md"> <i data-feather="help-circle" class="w-4 h-4 mr-2"></i> Ayuda </a>*@
                 </div>
                 <div class="p-2 border-t border-theme-27 dark:border-dark-3">
                     <a asp-controller="Autentificacion" asp-action="Logout" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-theme-1 dark:hover:bg-dark-3 rounded-md"> <i data-feather="toggle-right" class="w-4 h-4 mr-2"></i> Salir </a>

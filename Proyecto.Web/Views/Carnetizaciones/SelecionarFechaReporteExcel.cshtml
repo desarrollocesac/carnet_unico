@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Reporte";
+}
+
+<h2 class="intro-y text-lg font-medium mt-10">
+    Selecionar Fecha para Generar el Reporte en Excel
+</h2>
+
+
+<div class="grid grid-cols-12 mt-5">
+    <div class="intro-y col-span-12">
+        <div class="intro-y box p-5">
+
+            <form asp-controller="Carnetizaciones" asp-action="ReporteCarnetExcel" method="post">
+
+                @(Html.DevExtreme().Form()
+                    .ColCount(5)
+                    .Items(items =>
+                    {
+
+                        items.AddSimple().DataField("desdeFecha")
+                        .ColSpan(2)
+                        .Label(l => l.Text("Desde"))
+                        .IsRequired(true)
+                        .ValidationRules(v => v.AddRequired().Message("La fecha es obligatoria."))
+                        .Editor(e => e.DateBox()
+                        .Name("desdeFecha")
+                        .Type(DateBoxType.Date));
+
+                        items.AddSimple().DataField("hastaFecha")
+                        .ColSpan(2)
+                        .Label(l => l.Text("Hasta"))
+                        .IsRequired(true)
+                        .ValidationRules(v => v.AddRequired().Message("La feha es obligatoria."))
+                        .Editor(e => e.DateBox()
+                        .Name("hastaFecha")
+                        .Type(DateBoxType.Date));
+
+                        items.AddButton()
+                        .HorizontalAlignment(HorizontalAlignment.Left)
+                        .ButtonOptions(b => b.Text("Generar")
+                        .Type(ButtonType.Success)
+                        .UseSubmitBehavior(true));
+
+                    }))
+
+            </form>
+
+
+        </div>
+    </div>
+</div>
+

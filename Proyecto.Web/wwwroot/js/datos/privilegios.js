@@ -1,5 +1,4 @@
 ﻿var privilegios = [
     { "Nombre": "Administrador" },
-    { "Nombre": "Supervisor" },
-    { "Nombre": "Asistente" }
+    { "Nombre": "Supervisor" }
 ];

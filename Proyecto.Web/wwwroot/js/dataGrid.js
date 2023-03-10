@@ -30,15 +30,19 @@ function nuevoUsuario() {
     $('#gridUsuario').dxDataGrid("instance").addRow();
 }
 
-function nuevaCategoria() {
-    $('#gridCategoria').dxDataGrid("instance").addRow();
+function nuevaSociedad() {
+    $('#gridSociedad').dxDataGrid("instance").addRow();
 }
 
-function nuevoPersonal() {
-    $('#gridPersonal').dxDataGrid("instance").addRow();
+function nuevaCargo() {
+    $('#gridCargo').dxDataGrid("instance").addRow();
 }
 
-function nuevoPuesto() {
-    $('#gridPuesto').dxDataGrid("instance").addRow();
+function nuevoEmpleado() {
+    $('#gridEmpleado').dxDataGrid("instance").addRow();
+}
+
+function nuevoPersonalServicio() {
+    $('#gridPersonalServicio').dxDataGrid("instance").addRow();
 }
 

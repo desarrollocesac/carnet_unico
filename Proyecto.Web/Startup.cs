@@ -71,7 +71,9 @@ namespace Proyecto.Web
             {
                 endpoints.MapControllerRoute(
                     name: "default",
-                    pattern: "{controller=Autentificacion}/{action=Login}/{id?}");
+                    //pattern: "{controller=Pdf}/{action=CarnetPdf}/{id?}");
+                pattern: "{controller=Autentificacion}/{action=Login}/{id?}");
+                //pattern: "{controller=Usuarios}/{action=Index}/{id?}");
             });
         }
     }

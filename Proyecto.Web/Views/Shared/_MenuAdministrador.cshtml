@@ -5,49 +5,67 @@
     </a>
     <div class="side-nav__devider my-6"></div>
     <ul>
+        <li class="side-nav__devider my-6"></li>
         <li>
-            <a href="javascript:;" class="side-menu @Html.MenuActiveClass("Dashboard")">
-                <div class="side-menu__icon"> <i data-feather="home"></i> </div>
+            <a href="javascript:;" class="side-menu @Html.MenuActiveClass("Carnetizaciones")">
+                <div class="side-menu__icon"> <i data-feather="edit"></i> </div>
                 <div class="side-menu__title">
-                    Inicio
+                    Carnetización
                     <div class="side-menu__sub-icon"> <i data-feather="chevron-down"></i> </div>
                 </div>
             </a>
-            <ul class="@Html.OpenMenuClass("Dashboard")">
-                @*<li>
-                    <a href="@Url.Action("Academico","TableroGestion")" class="side-menu @Html.ActiveClass("TableroGestion","Academico")">
+            <ul class="@Html.OpenMenuClass("Carnetizaciones")">
+                <li>
+                    <a href="@Url.Action("Index","Carnetizaciones")" class="side-menu @Html.ActiveClass("Carnetizaciones","Index")">
                         <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
-                        <div class="side-menu__title"> Académico</div>
+                        <div class="side-menu__title"> Carnets</div>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index","Empleados")" class="side-menu @Html.ActiveClass("Empleados","Index")">
+                        <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
+                        <div class="side-menu__title"> Empleados</div>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index","Sociedades")" class="side-menu @Html.ActiveClass("Sociedades","Index")">
+                        <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
+                        <div class="side-menu__title"> Instituciones</div>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index","Cargos")" class="side-menu @Html.ActiveClass("Cargos","Index")">
+                        <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
+                        <div class="side-menu__title"> Cargos</div>
+                    </a>
+                </li>
+                @*<li>
+                    <a href="@Url.Action("CarnetPdf","Pdf")" class="side-menu @Html.ActiveClass("Pdf","CarnetPdf")">
+                        <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
+                        <div class="side-menu__title"> To Pdf</div>
                     </a>
                 </li>*@
             </ul>
         </li>
-        <li class="side-nav__devider my-6"></li>
         <li>
-            <a href="javascript:;" class="side-menu @Html.MenuActiveClass("Servicios")">
+            <a href="javascript:;.html" class="side-menu @Html.MenuActiveClass("")">
                 <div class="side-menu__icon"> <i data-feather="edit"></i> </div>
                 <div class="side-menu__title">
-                    Servicios
+                    Reportes
                     <div class="side-menu__sub-icon"> <i data-feather="chevron-down"></i> </div>
                 </div>
             </a>
-            <ul class="@Html.OpenMenuClass("Servicios")">
+            <ul class="@Html.OpenMenuClass("")">
                 <li>
-                    <a href="@Url.Action("Index","Personal")" class="side-menu @Html.ActiveClass("Personal","Index")">
+                    <a href="@Url.Action("SelecionarFechaReporte","Carnetizaciones")" target="_blank" class="side-menu @Html.ActiveClass("Carnetizaciones","GenerarReporteCarnet")">
                         <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
-                        <div class="side-menu__title"> Personal</div>
+                        <div class="side-menu__title"> Carnets Pdf </div>
                     </a>
                 </li>
                 <li>
-                    <a href="@Url.Action("Index","PuestosServicios")" class="side-menu @Html.ActiveClass("PuestosServicios","Index")">
+                    <a href="@Url.Action("SelecionarFechaReporteExcel","Carnetizaciones")" class="side-menu @Html.ActiveClass("Carnetizaciones","ReporteCarnetExcel")">
                         <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
-                        <div class="side-menu__title"> Puestos Servicios</div>
-                    </a>
-                </li>
-                <li>
-                    <a href="@Url.Action("Index","Categorias")" class="side-menu @Html.ActiveClass("Categorias","Index")">
-                        <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
-                        <div class="side-menu__title"> Categorias</div>
+                        <div class="side-menu__title"> Lista Excel </div>
                     </a>
                 </li>
             </ul>

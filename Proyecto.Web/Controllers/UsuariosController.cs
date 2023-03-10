@@ -85,6 +85,10 @@ namespace Proyecto.Web.Controllers
                 var ruta = "images/usuarios";
                 usuario.Foto = _upload.SubirFoto(fotousuario, ruta);
             }
+            else
+            {
+                usuario.Foto = "images/usuarios/profile-13.jpg";
+            }
 
             if (usuario.Id == null)
             {

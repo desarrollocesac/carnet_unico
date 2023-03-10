@@ -21,10 +21,12 @@ namespace Proyecto.Web.Data
         }
 
         public DbSet<Institucion> InstitucionSet { get; set; }
-        public DbSet<Categoria> CategoriaSet { get; set; }
-        public DbSet<Personal> PersonalSet { get; set; }
-        public DbSet<PuestoServicio> PuestoServicioSet { get; set; }
-        public DbSet<PersonalServicio> PersonalServicioSet { get; set; }
+        public DbSet<Sociedad> SociedadSet { get; set; }
+        public DbSet<Cargo> CargoSet { get; set; }
+        public DbSet<Empleado> EmpleadoSet { get; set; }
+        public DbSet<Carnetizacion> CarnetizacionSet { get; set; }
+
+        public DbSet<ExcelCarnetViejos> ExcelCarnetViejoSet { get; set; }
 
 
         public virtual async Task<int> SaveChangesAsync(string usuarioId = null)
