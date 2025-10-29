@@ -1,6 +1,7 @@
 ﻿using AspNetCoreHero.ToastNotification.Abstractions;
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -27,12 +28,14 @@ namespace Proyecto.Web.Controllers
             _common = new DataCommon(context);
             _notyf = notyf;
         }
-        
+
+        [Authorize(Policy = "Ver_Institucion")]
         public IActionResult Index()
         {
             return View();
         }
 
+        [Authorize(Policy = "Ver_Institucion")]
         [HttpGet]
         public async Task<object> VerTodo(DataSourceLoadOptions loadOptions)
         {
@@ -41,6 +44,16 @@ namespace Proyecto.Web.Controllers
             return DataSourceLoader.Load(lista, loadOptions);
         }
 
+        [Authorize(Policy = "Ver_Carnet")]
+        [HttpGet]
+        public async Task<object> VerTodoCarnet(DataSourceLoadOptions loadOptions)
+        {
+            var lista = await _context.InstitucionSet.ToListAsync();
+
+            return DataSourceLoader.Load(lista, loadOptions);
+        }
+
+        [Authorize(Policy = "Editar_Institucion")]
         public async Task<IActionResult> Editar()
         {
             var institucion = await _common.GetInstitucionAsync();
@@ -48,6 +61,7 @@ namespace Proyecto.Web.Controllers
             return View(institucion);
         }
 
+        [Authorize(Policy = "Editar_Institucion")]
         [HttpPost]
         public async Task<IActionResult> Editar(Institucion entidad, IFormFile logo)
         {

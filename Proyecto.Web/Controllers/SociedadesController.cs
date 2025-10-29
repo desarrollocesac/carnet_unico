@@ -1,6 +1,7 @@
 ﻿using AspNetCoreHero.ToastNotification.Abstractions;
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
@@ -23,8 +24,10 @@ namespace Proyecto.Web.Controllers
             _notyf = notyf;
         }
 
+        [Authorize(Policy = "Ver_Institucion")]
         public IActionResult Index() => View();
 
+        [Authorize(Policy = "Ver_Institucion")]
         [HttpGet]
         public async Task<object> VerTodo(DataSourceLoadOptions loadOptions)
         {
@@ -34,6 +37,17 @@ namespace Proyecto.Web.Controllers
             return DataSourceLoader.Load(lista, loadOptions);
         }
 
+        [Authorize(Policy = "Ver_Carnet")]
+        [HttpGet]
+        public async Task<object> VerTodoCarnet(DataSourceLoadOptions loadOptions)
+        {
+            var lista = await _context.SociedadSet.AsNoTracking()
+                                    .Where(x => x.Eliminada == false).ToListAsync();
+
+            return DataSourceLoader.Load(lista, loadOptions);
+        }
+
+        [Authorize(Policy = "Crear_Institucion")]
         [HttpPost]
         public async Task<IActionResult> Agregar(string values)
         {
@@ -53,6 +67,7 @@ namespace Proyecto.Web.Controllers
             return Ok(entidad);
         }
 
+        [Authorize(Policy = "Editar_Institucion")]
         [HttpPut]
         public async Task<IActionResult> Actualizar(Guid key, string values)
         {
@@ -69,6 +84,7 @@ namespace Proyecto.Web.Controllers
             return Ok();
         }
 
+        [Authorize(Policy = "Eliminar_Institucion")]
         [HttpDelete]
         public async Task Eliminar(Guid key)
         {

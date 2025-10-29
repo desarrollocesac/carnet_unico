@@ -7,26 +7,25 @@
     string id = ViewBag.IdCarnetizacion;
 }
 
-<h2 class="intro-y text-lg font-medium mt-10">
+<h5 class="font-medium p-3">
     Agregar o Editar un Carnet
-</h2>
+</h5>
 
-<div class="grid grid-cols-12 mt-5">
-    <div class="intro-y col-span-12">
-        <div class="intro-y box p-5">
+<div class="intro-y col-span-12">
+    <div class="intro-y box p-3">
 
-            @using (Html.BeginForm("Guardar", "Carnetizaciones", FormMethod.Post, new { id = "frm-datosEstudainte", enctype = "multipart/form-data" }))
-            {
-                @Html.AntiForgeryToken()
+        @using (Html.BeginForm("Guardar", "Carnetizaciones", FormMethod.Post, new { id = "frm-datosEstudainte", enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
 
-                @Html.HiddenFor(m => m.Id);
-                @*@Html.HiddenFor(m => m.Codigo);*@
-                @*@Html.HiddenFor(m => m.Estado);*@
-                @Html.HiddenFor(m => m.CarnetFrente);
-                @Html.HiddenFor(m => m.CarnetAtras);
-                @Html.HiddenFor(m => m.RutaFoto);
+            @Html.HiddenFor(m => m.Id);
+            @*@Html.HiddenFor(m => m.Codigo);*@
+            @*@Html.HiddenFor(m => m.Estado);*@
+            @Html.HiddenFor(m => m.CarnetFrente);
+            @Html.HiddenFor(m => m.CarnetAtras);
+            @Html.HiddenFor(m => m.RutaFoto);
 
-                @(Html.DevExtreme().Form()
+            @(Html.DevExtreme().Form()
                 .ColCount(4)
                 .Items(i => {
 
@@ -48,7 +47,7 @@
                                 @(Html.DevExtreme().SelectBoxFor(m => m.EmpleadoId)
                                         .SearchEnabled(true)
                                         .DataSource(d => d.Mvc().Controller("Empleados")
-                                            .LoadAction("VerTodo").Key("Id"))
+                                            .LoadAction("VerTodoParaCarnet").Key("Id"))
                                         .DisplayExpr("NombreCompleto")
                                         .ValueExpr("Id"))
                             </text>);
@@ -62,7 +61,7 @@
                                 @(Html.DevExtreme().SelectBoxFor(m => m.CargoId)
                                         .SearchEnabled(true)
                                         .DataSource(d => d.Mvc().Controller("Cargos")
-                                            .LoadAction("VerTodo").Key("Id"))
+                                            .LoadAction("VerTodoCarnet").Key("Id"))
                                         .DisplayExpr("Nombre")
                                         .ValueExpr("Id"))
                             </text>);
@@ -76,7 +75,7 @@
                                 @(Html.DevExtreme().SelectBoxFor(m => m.SociedadId)
                                         .SearchEnabled(true)
                                         .DataSource(d => d.Mvc().Controller("Sociedades")
-                                            .LoadAction("VerTodo").Key("Id"))
+                                            .LoadAction("VerTodoCarnet").Key("Id"))
                                         .DisplayExpr("Nombre")
                                         .ValueExpr("Id"))
                             </text>);
@@ -155,9 +154,8 @@
 
                 )
 
-            }
+        }
 
-        </div>
     </div>
 </div>
 

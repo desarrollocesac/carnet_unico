@@ -1,0 +1,64 @@
+﻿@using Proyecto.Web.Utilities;
+<div class="container-aside">
+    <aside class="aside d-flex flex-column h-100 pt-4">
+        <figure class="img-soporte-sidebar text-center">
+            <img src="~/plantilla/images/logo_app.png" alt="" />
+        </figure>
+        <nav class="nav-sidebar mb-auto mt-5">
+            <ul>
+                @if (User.IsInRole("SGCU_Carnets"))
+                {
+                    <li class="text-end link-sidebar @Html.ActiveClassPga("Index", "Carnetizaciones")">
+                        <a href="@Url.Action("Index","Carnetizaciones")" class="link">CARNETS</a>
+                    </li>
+                }
+                
+                @if (User.IsInRole("SGCU_Empleados"))
+                {
+                    <li class="text-end link-sidebar @Html.ActiveClassPga("Index", "Empleados")">
+                        <a href="@Url.Action("Index","Empleados")" class="link">EMPLEADOS</a>
+                    </li>
+                }
+
+                @if (User.IsInRole("SGCU_Instituciones"))
+                {
+                    <li class="text-end link-sidebar @Html.ActiveClassPga("Index", "Sociedades")">
+                        <a href="@Url.Action("Index","Sociedades")" class="link">INSTITUCIONES</a>
+                    </li>
+                }
+
+                @if (User.IsInRole("SGCU_Cargos"))
+                {
+                    <li class="text-end link-sidebar @Html.ActiveClassPga("Index", "Cargos")">
+                        <a href="@Url.Action("Index","Cargos")" class="link">CARGOS</a>
+                    </li>
+                }
+
+                @if (User.IsInRole("SGCU_Carnets_Pdf"))
+                {
+                    <li class="text-end link-sidebar @Html.ActiveClassPga("SelecionarFechaReporte", "Carnetizaciones")">
+                        <a href="@Url.Action("SelecionarFechaReporte","Carnetizaciones")" class="link">CARNETS PDF</a>
+                    </li>
+                }
+
+                @if (User.IsInRole("SGCU_Lista_Excel"))
+                {
+                    <li class="text-end link-sidebar @Html.ActiveClassPga("SelecionarFechaReporteExcel", "Carnetizaciones")">
+                        <a href="@Url.Action("SelecionarFechaReporteExcel","Carnetizaciones")" class="link">LISTA EXCEL</a>
+                    </li>
+                }
+
+                @if (User.IsInRole("SGCU_Usuarios"))
+                {
+                    <li class="text-end link-sidebar @Html.ActiveClassPga("Index", "Usuarios")">
+                        <a href="@Url.Action("Index","Usuarios")" class="link">USUARIOS</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+        <figure class="imgs-footer-sidebar mt-auto">
+            <img src="~/plantilla/images/cesac_logo.png" alt="" />
+            <img src="~/plantilla/images/itil.png" alt="" />
+        </figure>
+    </aside>
+</div>

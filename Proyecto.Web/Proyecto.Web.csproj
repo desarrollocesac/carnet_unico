@@ -9,13 +9,24 @@
     <None Remove="wwwroot2\**" />
   </ItemGroup>
   <ItemGroup>
+    <Content Remove="Views\Shared\_DevExtremeLayout.cshtml" />
+    <Content Remove="Views\Shared\_Encabezado.cshtml" />
+    <Content Remove="Views\Shared\_Layout.cshtml" />
+    <Content Remove="Views\Shared\_MenuAdministrador.cshtml" />
+    <Content Remove="Views\Shared\_MenuMobile.cshtml" />
+    <Content Remove="Views\Shared\_PrincipalLayout.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="AspNetCoreHero.ToastNotification" Version="1.1.0" />
     <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="8.1.1" />
     <PackageReference Include="DevExtreme.AspNet.Core" Version="22.1.3" />
     <PackageReference Include="DevExtreme.AspNet.Data" Version="2.8.6" />
     <PackageReference Include="EPPlus" Version="5.7.1" />
+    <PackageReference Include="IdentityModel" Version="6.2.0" />
     <PackageReference Include="iTextSharp.LGPLv2.Core" Version="1.7.5" />
-    <PackageReference Include="Magick.NET-Q16-AnyCPU" Version="8.4.0" />
+    <PackageReference Include="Magick.NET-Q16-AnyCPU" Version="13.4.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="3.1.32" />
+    <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.1.22" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="3.1.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="3.1.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="3.1.16">
@@ -24,9 +35,41 @@
     </PackageReference>
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.5" />
     <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="3.2.6" />
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="wwwroot\images\carnets\" />
+    <Folder Include="wwwroot\plantilla\js\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap-grid.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap-grid.min.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap-grid.rtl.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap-grid.rtl.min.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap-reboot.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap-reboot.min.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap-reboot.rtl.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap-reboot.rtl.min.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap-utilities.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap-utilities.min.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap-utilities.rtl.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap-utilities.rtl.min.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap.min.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap.rtl.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\css\bootstrap.rtl.min.css.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\js\bootstrap.bundle.js" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\js\bootstrap.bundle.js.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\js\bootstrap.bundle.min.js" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\js\bootstrap.bundle.min.js.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\js\bootstrap.esm.js" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\js\bootstrap.esm.js.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\js\bootstrap.esm.min.js" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\js\bootstrap.esm.min.js.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\js\bootstrap.js" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\js\bootstrap.js.map" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\js\bootstrap.min.js" />
+    <None Include="wwwroot\plantilla\lib\bootstrap-5\js\bootstrap.min.js.map" />
   </ItemGroup>
   <ProjectExtensions>
     <VisualStudio>

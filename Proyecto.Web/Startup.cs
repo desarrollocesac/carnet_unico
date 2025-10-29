@@ -1,15 +1,11 @@
 using AspNetCoreHero.ToastNotification.Extensions;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Proyecto.Web.Extensions;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace Proyecto.Web
 {
@@ -26,18 +22,26 @@ namespace Proyecto.Web
         public void ConfigureServices(IServiceCollection services)
         {
             // Agrega Cache
-            services.AddResponseCaching();
-            
+            //services.AddResponseCaching();
+
             services.ConfigureNotifications();
 
             services.AddAutoMapper(typeof(Startup));
 
             services.ConfigureMysqlContext(Configuration);
-            services.ConfigureIdentity();
 
-            services.ConfigureApplicationCookie(opts => {
-                opts.LoginPath = "/Autentificacion/Login";
-            });
+            //services.ConfigureIdentity();
+
+            services.ConfigurePga();
+
+            //services.ConfigureApplicationCookie(opts =>
+            //{
+            //    opts.LoginPath = "/Autentificacion/Login";
+            //});
+
+            services.AddScoped<IClaimsTransformation, ClaimPersonalizados>();
+
+            services.ConfigurePermisos();
 
             services.AddControllersWithViews().AddJsonOptions(options => options.JsonSerializerOptions.PropertyNamingPolicy = null);
         }
@@ -62,7 +66,7 @@ namespace Proyecto.Web
             app.UseRouting();
 
             // Usar Cache
-            app.UseResponseCaching();
+            //app.UseResponseCaching();
 
             app.UseAuthentication();
             app.UseAuthorization();
@@ -71,9 +75,9 @@ namespace Proyecto.Web
             {
                 endpoints.MapControllerRoute(
                     name: "default",
-                    //pattern: "{controller=Pdf}/{action=CarnetPdf}/{id?}");
-                pattern: "{controller=Autentificacion}/{action=Login}/{id?}");
-                //pattern: "{controller=Usuarios}/{action=Index}/{id?}");
+                    pattern: "{controller=Home}/{action=Index}/{id?}").RequireAuthorization();
+                //pattern: "{controller=Autentificacion}/{action=Login}/{id?}");
+                //pattern: "{controller=Carnetizaciones}/{action=Index}/{id?}");
             });
         }
     }

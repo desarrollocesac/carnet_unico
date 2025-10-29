@@ -5,7 +5,7 @@
 @{
     Layout = null;
 
-     Institucion institucion = ViewBag.Institucion;
+    //Institucion institucion = ViewBag.Institucion;
 
 }
 
@@ -15,7 +15,7 @@
     <meta charset="utf-8">
     <meta name="author" content="Henry Pimentel">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>@institucion.Sigla</title>
+    @*<title>@institucion.Sigla</title>*@
     <link href="~/login/bootstrap.min.css" rel="stylesheet" />
     <link href="~/login/login.css" rel="stylesheet" />
 </head>
@@ -31,8 +31,10 @@
                     </div>
                     <div class="card fat">
                         <div class="card-body">
-                            <h4 class="card-title text-center">Sistema Carnetización
-                            @institucion.Sigla</h4>
+                            <h4 class="card-title text-center">
+                                Sistema Carnetización
+                                @*@institucion.Sigla*@
+                            </h4>
                             <form asp-action="Login" method="post">
                                 <div class="form-group">
                                     <label for="NombreUsuario">Nombre Usuario</label>
@@ -70,7 +72,7 @@
                         </div>
                     </div>
                     <div class="footer">
-                        Copyright &copy; @DateTime.Today.Year &mdash; @institucion.Sigla
+                        Copyright &copy; @DateTime.Today.Year &mdash; @*@institucion.Sigla*@
                     </div>
                 </div>
             </div>

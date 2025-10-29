@@ -3,6 +3,7 @@ using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Mvc;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -41,8 +42,10 @@ namespace Proyecto.Web.Controllers
             _webHostEnvironment = webHostEnvironment;
         }
 
-        public async Task<IActionResult> Index() 
+        [Authorize(Policy = "Ver_Carnet")]
+        public IActionResult Index()
         {
+            //var claims = User.Claims.Select(claim => new { claim.Type, claim.Value }).ToArray();
 
             //var token = await DatosApi.ObtenerToken();
 
@@ -51,8 +54,10 @@ namespace Proyecto.Web.Controllers
             return View();
         }
 
+        [Authorize(Policy = "Ver_Carnet")]
         public IActionResult Previsualizacion() => View();
 
+        [Authorize(Policy = "Crear_Carnet")]
         public async Task<IActionResult> NuevoEditar(Guid id)
         {
             if (id == Guid.Empty)
@@ -69,6 +74,7 @@ namespace Proyecto.Web.Controllers
             }
         }
 
+        [Authorize(Policy = "Ver_Carnet")]
         public IActionResult Ver(Guid id)
         {
             var entidad = _context.CarnetizacionSet.SingleOrDefault(x => x.Id == id);
@@ -79,6 +85,8 @@ namespace Proyecto.Web.Controllers
         }
 
         // Selecionar fechas para los reportes de pdf
+
+        [Authorize(Roles = "SCU_Carnets_Pdf")]
         public IActionResult SelecionarFechaReporte(string error = null)
         {
             ViewBag.Error = error;
@@ -86,8 +94,10 @@ namespace Proyecto.Web.Controllers
         }
 
         // Selecionar fechas para los reportes de excel
+        [Authorize(Roles = "SCU_Lista_Excel")]
         public IActionResult SelecionarFechaReporteExcel() => View();
 
+        [Authorize(Policy = "Ver_Carnet")]
         [HttpGet]
         public async Task<object> VerTodo(DataSourceLoadOptions loadOptions)
         {
@@ -97,6 +107,7 @@ namespace Proyecto.Web.Controllers
             return DataSourceLoader.Load(lista, loadOptions);
         }
 
+        [Authorize(Policy = "Editar_Carnet")]
         [HttpPut]
         public async Task<IActionResult> Actualizar(Guid key, string values)
         {
@@ -113,6 +124,7 @@ namespace Proyecto.Web.Controllers
             return Ok();
         }
 
+        [Authorize(Policy = "Crear_Carnet")]
         [HttpPost]
         public async Task<IActionResult> Guardar(Carnetizacion entidad, IFormFile fotoEmpleado)
         {
@@ -143,7 +155,7 @@ namespace Proyecto.Web.Controllers
             if (entidad.Id == Guid.Empty)
             {
                 //entidad.Codigo = await GenerarCodigo();
-                
+
                 await _context.CarnetizacionSet.AddAsync(entidad);
                 //TamanioImagen.TamanioFoto("ruta");
             }
@@ -151,12 +163,13 @@ namespace Proyecto.Web.Controllers
             {
                 _context.CarnetizacionSet.Update(entidad);
             }
-            
+
             await _context.SaveChangesAsync(ConseguirNombreUsuarioActual());
 
             return RedirectToAction("Index");
         }
 
+        [Authorize(Policy = "Eliminar_Carnet")]
         [HttpDelete]
         public async Task Anular(Guid key)
         {
@@ -186,6 +199,7 @@ namespace Proyecto.Web.Controllers
             return 1;
         }
 
+        [Authorize(Policy = "Ver_Carnet")]
         public IActionResult Imprimir(Guid id)
         {
             var carnetizacion = _context.CarnetizacionSet.Find(id);
@@ -221,7 +235,7 @@ namespace Proyecto.Web.Controllers
             temp.Ellipse(0, 0, 90, 90);
             temp.Clip();
             temp.NewPath();
-            temp.AddImage(foto, (float)carnetizacion.Ancho, 0, 0, (float)carnetizacion.Altura, 
+            temp.AddImage(foto, (float)carnetizacion.Ancho, 0, 0, (float)carnetizacion.Altura,
                 (float)carnetizacion.Horizontal, (float)carnetizacion.Vertical);
             temp.AddImage(foto);
 
@@ -299,7 +313,7 @@ namespace Proyecto.Web.Controllers
 
             Font fuenteVencimiento = FontFactory.GetFont(FontFactory.HELVETICA, 9, BaseColor.White);
 
-            fechaVencimiento.AddCell(new Paragraph($"Vence: {carnetizacion.Expiracion.ToString("dd/MM/yyyy")} No. {carnetizacion.Codigo}", 
+            fechaVencimiento.AddCell(new Paragraph($"Vence: {carnetizacion.Expiracion.ToString("dd/MM/yyyy")} No. {carnetizacion.Codigo}",
                 fuenteVencimiento));
 
             fechaVencimiento.WriteSelectedRows(0, -1, 30, 59, pcb);
@@ -312,7 +326,7 @@ namespace Proyecto.Web.Controllers
             cedula.Alignment = Element.ALIGN_CENTER;
             //cedula.Font = fuenteCedula;
             cedula.SetLeading(1.0f, 2.6f);
-            
+
 
             Image fondoAtras = Image.GetInstance(rutaFondoAtras);
             fondoAtras.Alignment = Image.UNDERLYING;
@@ -349,6 +363,7 @@ namespace Proyecto.Web.Controllers
             return File(ms.ToArray(), "application/pdf");
         }
 
+        [Authorize(Roles = "SCU_Carnets_Pdf")]
         public IActionResult GenerarReporteCarnet(DateTime desdeFecha, DateTime hastaFecha, bool estado)
         {
             //https://localhost:44394/Carnetizaciones/GenerarReporteCarnet
@@ -363,14 +378,14 @@ namespace Proyecto.Web.Controllers
                 carnets = _context.CarnetizacionSet
                 .Where(x => x.Eliminada == false && x.Estado == false).ToList();
             }
-            
+
             var empleados = _context.EmpleadoSet.ToList();
             var cargos = _context.CargoSet.ToList();
             var instituciones = _context.SociedadSet.ToList();
 
             if (!carnets.Any())
             {
-                return RedirectToAction("SelecionarFechaReporte", new { error = "No hay carnet."});
+                return RedirectToAction("SelecionarFechaReporte", new { error = "No hay carnet." });
             }
 
             var carnetCambiar = carnets.First();
@@ -392,7 +407,7 @@ namespace Proyecto.Web.Controllers
 
             var ejeXFrente = 34f;
             var ejeYFrente = 568f;
-            
+
             var ejeXFoto = 65.5f;
             var ejeYFoto = 696f;
 
@@ -510,7 +525,7 @@ namespace Proyecto.Web.Controllers
                         ejeXCargo = 302.5f;
                         ejeXInst = 302.5f;
                         ejeXCodigo = 247f;
-                    }  
+                    }
                     else if (ejeXFrente == 221f)
                     {
                         ejeXFrente = 408f;
@@ -520,8 +535,8 @@ namespace Proyecto.Web.Controllers
                         ejeXCargo = 489f;
                         ejeXInst = 489f;
                         ejeXCodigo = 432f;
-                    } 
-                    else if(ejeXFrente == 408f)
+                    }
+                    else if (ejeXFrente == 408f)
                     {
                         if (ejeYFrente == 568f)
                         {
@@ -534,7 +549,7 @@ namespace Proyecto.Web.Controllers
                             ejeYCodigo = 384f;
 
                             cantidadEjeY++;
-                        } 
+                        }
                         else if (ejeYFrente == 330f)
                         {
                             ejeYFrente = 90f;
@@ -559,7 +574,7 @@ namespace Proyecto.Web.Controllers
 
                             cantidadEjeY++;
                         }
-                        
+
                         ejeXFrente = 34f;
                         ejeXFoto = 65.5f;
                         ejeXNombre = 38f;
@@ -574,14 +589,14 @@ namespace Proyecto.Web.Controllers
                         doc.NewPage();
                         cantidadEjeY = 0;
                     }
-                        
+
                 }
                 else
                 {
                     cantidadSinFoto++;
                 }
             }
-            
+
             write.Close();
             doc.Close();
 
@@ -632,14 +647,14 @@ namespace Proyecto.Web.Controllers
                 //    await _context.SaveChangesAsync();
                 //}
 
-                
+
             }
 
 
 
             foreach (var lis in lista)
             {
-                var empleado = await _context.EmpleadoSet.FirstOrDefaultAsync(x => x.Nombre == lis.Nombre 
+                var empleado = await _context.EmpleadoSet.FirstOrDefaultAsync(x => x.Nombre == lis.Nombre
                     && x.Apellido == lis.Apellido);
 
                 var cargo = await _context.CargoSet.FirstOrDefaultAsync(x => x.Nombre == lis.Cargo);
@@ -662,12 +677,13 @@ namespace Proyecto.Web.Controllers
             await _context.SaveChangesAsync();
         }
 
+        [Authorize(Roles = "SCU_Lista_Excel")]
         public async Task<IActionResult> ReporteCarnetExcel(DateTime desdeFecha, DateTime hastaFecha)
         {
             var listaCarnets = await _context.CarnetizacionSet
                 .Include(x => x.Empleado).Include(x => x.Cargo)
                 .Include(x => x.Sociedad).AsNoTracking()
-                .Where(x =>x.FechaCreacion >= desdeFecha && x.FechaCreacion <= hastaFecha &&
+                .Where(x => x.FechaCreacion >= desdeFecha && x.FechaCreacion <= hastaFecha &&
                     x.Eliminada == false).OrderBy(x => x.Codigo)
                 .ToListAsync();
 
@@ -742,7 +758,7 @@ namespace Proyecto.Web.Controllers
                     hoja.Cells[fila, 5].Value = car.Expiracion.ToString("dd/MM/yyyy");
 
                     var fecha = "Sin fecha registrada.";
-                    if(car.FechaCreacion != null)
+                    if (car.FechaCreacion != null)
                     {
                         var fechaCrea = car.FechaCreacion.Value.DateTime;
                         fecha = fechaCrea.ToString("dd/MM/yyyy");
